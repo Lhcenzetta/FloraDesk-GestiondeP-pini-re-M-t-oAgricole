@@ -29,13 +29,38 @@
     </div>
     </header>
 
-    <aside class="border-r border-[#a5c4f7] pt-[160px] p-6">
-        <section>
-            
+    <aside class="border-r border-[#a5c4f7] pt-[120px] p-6 min-w-0">
+        <section id="meteo" class="w-full max-w-full bg-white border border-[#e5e1d6]  rounded-xl p-5 mb-10 shadow-sm  bg-[url('./img/images.jpg')] bg-cover bg-center">
+            <h2 class="text-xl font-bold mb-5 text-[#16803c]"> Météo de la ferme
+            </h2>
+            <div class="flex flex-col gap-6">
+                <div>
+                    <label for="city" class="block text-sm font-bold mb-2 text-white">Ville </label>
+                    <select id="city" class="w-full border border-[#d6d2c7] rounded-lg p-3 outline-none focus:ring-2 focus:ring-[#2f6040]">
+                        <option>Safi</option>
+                        <option>Casablanca</option>
+                        <option>Rabat</option>
+                        <option>Marrakech</option>
+                        <option>Agadir</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-1 gap-5">
+                    <div>
+                        <p class="text-lg font-bold">Température</p>
+                        <p id="temperature" class="text-3xl font-bold text-[#16803c]"> 22 °C </p>
+                    </div>
+                    <div>
+                        <p class="text-lg font-bold">Vent</p>
+                        <p id="wind" class="text-3xl font-bold text-[#16803c]"> 14 km/h </p>
+                    </div>
+                    <div>
+                        <p class="text-lg font-bold">Précipitations</p>
+                        <p id="precipitation" class="text-3xl font-bold text-[#16803c]"> 0 mm </p>
+                    </div>
+                </div>
+            </div>
         </section>
-        <section class="modal">
-
-        </section>
+        <button>Ajouter</button>
     </aside>
 
     <main class="relative mt-[160px] min-w-0 bg-transparent p-2 sm:p-4 lg:p-6">
