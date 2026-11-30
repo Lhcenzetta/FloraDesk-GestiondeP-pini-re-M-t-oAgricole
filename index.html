@@ -6,20 +6,26 @@
     <title>FloraDesk</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-    <header class="w-full h-[100px] bg-[#16290c] flex items-center justify-between gap-12 px-20">
-        <h1 class="text-green-400 text-[40px] font-bold  hover:bg-green-700">FloraDesk</h1>
-        <div class=" flex justify-between gap-12 w-[50%]">
-            <span class="w-full h-[30px] bg-white rounded-full text-center">82173</span>
-            <span class="w-full h-[30px] bg-white rounded-full text-center">2938</span>
-            <span class="w-full h-[30px] bg-white rounded-full text-center">092u3</span>
+<body class="min-h-screen grid lg:grid-cols-[minmax(280px,25%)_minmax(0,1fr)]">
+    <header class="fixed top-0 left-0 z-40 w-full min-h-[80px] bg-[#16290c] flex flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 lg:px-10 py-4">
+        <div class="logo flex gap-2 items-center shrink-0">
+            <img src="./img/logo.png" alt="logo" class="w-[130px] h-[59px] ">
+        </div>
+        <div class="grid grid-cols-3 gap-2 sm:gap-4 w-full sm:w-[55%] lg:w-[50%]">
+            <span class="min-w-0 h-[30px] bg-white rounded-full text-center">Reference :  82173</span>
+            <span class="min-w-0 h-[30px] bg-white rounded-full text-center">Qte total : 2938</span>
+            <span class="min-w-0 h-[30px] bg-white rounded-full text-center"> 092u3</span>
         </div>
     </header>
-    <aside>
 
+    <aside class="border-r border-[#a5c4f7] pt-[160px] p-6">
+        <section>Metoe</section>
+        <section class="modal"></section>
     </aside>
-    <main>
 
+    <main class="relative mt-[160px] min-w-0 bg-transparent p-2 sm:p-4 lg:p-6">
     </main>
+
 </body>
+
 </html>
