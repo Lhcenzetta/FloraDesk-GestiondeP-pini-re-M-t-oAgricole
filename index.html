@@ -5,21 +5,98 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FloraDesk</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="script.js" type="module"></script>
 </head>
-<body>
-    <header class="w-full h-[100px] bg-[#16290c] flex items-center justify-between gap-12 px-20">
-        <h1 class="text-green-400 text-[40px] font-bold  hover:bg-green-700">FloraDesk</h1>
-        <div class=" flex justify-between gap-12 w-[50%]">
-            <span class="w-full h-[30px] bg-white rounded-full text-center">82173</span>
-            <span class="w-full h-[30px] bg-white rounded-full text-center">2938</span>
-            <span class="w-full h-[30px] bg-white rounded-full text-center">092u3</span>
+<body class="min-h-screen grid lg:grid-cols-[minmax(280px,25%)_minmax(0,1fr)]">
+    <header class="fixed top-0 left-0 z-40 w-full min-h-[80px] bg-[#16290c] flex flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 lg:px-10 py-4">
+        <div class="logo flex gap-2 items-center shrink-0">
+            <img src="./img/logo.png" alt="logo" class="w-[130px] h-[59px] ">
         </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full sm:w-[55%] lg:w-[50%]">
+            <span class="flex items-center justify-center gap-2 min-w-0 min-h-[44px] px-3 py-2 bg-white border border-gray-200 rounded-xl text-sm font-medium text-gray-600 shadow-sm">
+            <span class="text-gray-400">Reference :</span>
+            <span class="font-semibold text-gray-900">82173</span>
+         </span>
+
+       <span class="flex items-center justify-center gap-2 min-w-0 min-h-[44px] px-3 py-2 bg-white border border-gray-200 rounded-xl text-sm font-medium text-gray-600 shadow-sm">
+        <span class="text-gray-400">Qte total :</span>
+        <span class="font-semibold text-gray-900">2938</span>
+    </span>
+    <span
+        class="flex items-center justify-center gap-2 min-w-0 min-h-[44px] px-3 py-2 bg-white border border-gray-200 rounded-xl text-sm font-medium text-gray-600 shadow-sm">
+        <span class="text-gray-400">Valeur total :</span>
+        <span class="font-semibold text-gray-900">092u3</span> </span>
+    </div>
     </header>
-    <aside>
 
+    <aside class="border-r border-[#a5c4f7] pt-[120px] p-6 min-w-0">
+        <section id="meteo" class="w-full max-w-full bg-white border border-[#e5e1d6]  rounded-xl p-5 mb-10 shadow-sm  bg-[url('./img/images.jpg')] bg-cover bg-center">
+            <h2 class="text-xl font-bold mb-5 text-[#16803c]"> Météo de la ferme
+            </h2>
+            <div class="flex flex-col gap-6">
+                <div>
+                    <label for="city" class="block text-sm font-bold mb-2 text-white">Ville </label>
+                    <select id="city" class="w-full border border-[#d6d2c7] rounded-lg p-3 outline-none focus:ring-2 focus:ring-[#2f6040]">
+                        <option>Safi</option>
+                        <option>Casablanca</option>
+                        <option>Rabat</option>
+                        <option>Marrakech</option>
+                        <option>Agadir</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-1 gap-5">
+                    <div>
+                        <p class="text-lg font-bold">Température</p>
+                        <p id="temperature" class="text-3xl font-bold text-[#16803c]"> 22 °C </p>
+                    </div>
+                    <div>
+                        <p class="text-lg font-bold">Vent</p>
+                        <p id="wind" class="text-3xl font-bold text-[#16803c]"> 14 km/h </p>
+                    </div>
+                    <div>
+                        <p class="text-lg font-bold">Précipitations</p>
+                        <p id="precipitation" class="text-3xl font-bold text-[#16803c]"> 0 mm </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <button>Ajouter</button>
     </aside>
-    <main>
 
+    <main class="relative mt-[160px] min-w-0 bg-transparent p-2 sm:p-4 lg:p-6">
+        <div class="flex flex-col sm:flex-row justify-between items-end gap-4 w-full">
+            <div class="flex-1 w-full"> <input id="searchplants" type="text" placeholder="Rechercher une plante..." class="h-[52px] w-full rounded-xl border border-[#475569] bg-[#568c3f] px-4 text-sm text-white focus:border-green-500">
+            </div>
+            <div class="flex-1 w-full">
+                <label for="plants" class="mb-2 block font-semibold text-slate-300"> Filtrer </label>
+                <select id="plants" name="plante" class="h-[52px] w-full rounded-xl border border-[#475569] bg-[#568c3f] px-4 text-white outline-none focus:border-green-500">
+                    <option value="" selected disabled >Choisir une plante</option>
+                    <option value="Plante d'intérieur">Plante d'intérieur</option>
+                    <option value="Arbre fruitier">Arbre fruitier</option>
+                    <option value="Plante ornementale">Plante ornementale</option>
+                </select>
+            </div>
+            <div class="flex-1 w-full">
+                <label for="sort" class="mb-2 block ont-semibold text-slate-300"> Trier par </label>
+                <select id="sort" name="sort" class="h-[52px] w-full rounded-xl border border-[#475569] bg-[#568c3f] px-4 text-white outline-none focus:border-green-500">
+                    <option value="" selected disabled>Choisir le tri</option>
+                    <option value="asc">A - Z</option>
+                    <option value="desc">Z - A</option>
+                    <option value="quantity-asc">Quantité croissante</option>
+                    <option value="quantity-desc">Quantité décroissante</option>
+                </select>
+            </div>
+        
+        </div>
+
+        <div id="plants-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 w-full">
+            <div class="col-span-full flex flex-col items-center justify-center py-16 text-slate-400">
+            <!-- <span class="h-10 w-10 border-4 border-slate-700 border-t-green-500 rounded-full animate-spin"></span> -->
+            <p class="mt-4 text-sm">Loading plants...</p>
+        </div>
+        </div>
     </main>
+
 </body>
+
 </html>
