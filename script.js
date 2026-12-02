@@ -1,4 +1,4 @@
-import { kps } from "./js/KPIs.JS";
+import { kps } from "./js/KPIs.js";
 import { displayPlants } from "./js/DisplayCardsDom.js";
 import { AddPlants } from "./js/PlantsServices.js";
 const btnadd = document.querySelector("#btnadd")
@@ -21,3 +21,4 @@ forme.addEventListener("submit", AddPlants);
 close_btn.addEventListener("click", () => { modal.classList.add("hidden") })
 modal_cancel.addEventListener("click", () => { modal.classList.add("hidden") })
 displayPlants(plants)
+kps()
