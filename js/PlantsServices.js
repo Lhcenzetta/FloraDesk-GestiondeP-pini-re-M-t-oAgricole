@@ -1,8 +1,9 @@
 import { displayPlants } from "./DisplayCardsDom.js";
 import { plants } from "../script.js";
 const modal = document.querySelector("#modal")
-
 const forme = document.querySelector("#plant-form")
+const btnadd = document.querySelector("#modal-submit")
+let editingPlantId = null
 function afficherMessage(texte, success) {
     const notification = document.querySelector("#notification");
     const message = document.querySelector("#message");
@@ -49,51 +50,83 @@ function generatePlantId() {
     return `plt-${String(nextNumber).padStart(3, "0")}`;
 }
 
+const deleteModal = document.getElementById("delete-modal");
+
+function openDeleteModal() {
+    deleteModal.classList.remove("hidden");
+    deleteModal.classList.add("flex");
+}
+
+function closeDeleteModal() {
+    deleteModal.classList.add("hidden");
+    deleteModal.classList.remove("flex");
+}
+
+document.getElementById("cancel-delete").addEventListener("click", closeDeleteModal);
+
 export function AddPlants(event) {
     event.preventDefault();
-    const name = document.getElementById("name").value.trim()
-    const scientificName = document.getElementById("scientificName").value.trim()
-    const que = document.getElementById("Que")
-    
-    const valid = valide_input(name, scientificName)
-    const newplant = {
-        id: generatePlantId(),
+
+    const name = document.getElementById("name").value.trim();
+    const scientificName = document.getElementById("scientificName").value.trim();
+
+    if (!valide_input(name, scientificName)) return;
+
+    const index = plants.findIndex(p => p.id === editingPlantId);
+
+    const plantData = {
+        id: editingPlantId ?? generatePlantId(),
         name: name,
         scientificName: scientificName,
         category: document.getElementById("category").value,
         exposition: document.getElementById("exposure").value,
         watering: document.getElementById("watering").value,
-        quantity: Number(que.value),
+        quantity: Number(document.getElementById("Que").value),
         price: Number(document.getElementById("price").value),
-        image: document.querySelector("#plant-image").value.trim() || "https://imgs.search.brave.com/xTOAGQuisWXixm8ncUx3-9BeThdeg74cFZtRmO1nIkg/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/dGhlc2lsbC5jb20v/Y2RuL3Nob3AvZmls/ZXMvMS1CdXJndW5k/eVJ1YmJlclRyZWVf/RmljdXNFbGFzdGlj/YV9UaGVTaWxsLnBu/Zz92PTE3Njk3MjY0/MzEmd2lkdGg9Mzg0/MA"
+        image: document.getElementById("plant-image").value.trim()
     };
-    console.log(newplant)
-    if (valid) {
-        plants.push(newplant);
-        displayPlants(plants);
-        forme.reset()   
-        modal.classList.add("hidden");
-        modal.classList.remove("flex");
-        console.log(plants.length);
+    btnadd.textContent = "Ajouter"
+    if (editingPlantId !== null && index !== -1) {
+        plantData.image = plantData.image || plants[index].image;
+        plants[index] = plantData;
+
+        afficherMessage("Modification Success !!", true);
+    } else {
+        plantData.image = plantData.image || "https://imgs.search.brave.com/P_QLzMS9UyjY7QdobTy4m9oGXg2B54tal3nywr9yRl4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9hbGxh/Ym91dHBsYW50aWVz/LmNvbS9jZG4vc2hv/cC9maWxlcy9nb2xk/ZW4tcG90aG9zLWRl/ZXAtZ3JlZW4tYWxs/LWFib3V0LXBsYW50/aWVzLnBuZz92PTE3/NzE4OTk1Nzkmd2lk/dGg9MTUwMA";
+        plants.push(plantData);
+
+        afficherMessage("Plante ajoutée avec succès !!", true);
     }
+
+    editingPlantId = null;
+    forme.reset();
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+    displayPlants(plants);
 }
+
 
 export function deletePlant(id, plants) {
     const index = plants.findIndex((plant) => plant.id === id);
     if (index === -1) return;
-
-    const confirmation = confirm("Voulez-vous supprimer cette plante ?");
-
-    if (confirmation) {
-        console.log(plants.length)
+    openDeleteModal()
+    document.getElementById("confirm-delete").addEventListener("click", () => {
         plants.splice(index, 1);
-        console.log(plants.length)
         displayPlants(plants);
-    }
+        closeDeleteModal()
+        afficherMessage("The plants has deleted" , true)
+    })
 }
 
 export function editPlant(id, plants) {
-    const plant = plants.find((plant) => plant.id === id);
+
+    const plant = plants.find(p => p.id === id);
+
+    if (!plant) return;
+
+  
+    editingPlantId = id;
+
 
     document.getElementById("name").value = plant.name;
     document.getElementById("scientificName").value = plant.scientificName;
@@ -105,32 +138,8 @@ export function editPlant(id, plants) {
     document.getElementById("plant-image").value = plant.image || "";
 
     document.getElementById("modal-title").textContent = "Modifier une plante";
+    btnadd.textContent = "Modifier"
 
     modal.classList.remove("hidden");
-
-    const form = document.getElementById("plant-form");
-
-    form.addEventListener("submit", (e) => {
-        e.preventDefault();
-
-        if (!valid) return;
-
-        plant = {
-            id: plant.id,
-            name: document.getElementById("name").value.trim(),
-            scientificName: document.getElementById("scientificName").value.trim(),
-            category: document.getElementById("category").value,
-            exposition: document.getElementById("exposure").value,
-            watering: document.getElementById("watering").value,
-            quantity: Number(document.getElementById("Que").value),
-            price: Number(document.getElementById("price").value),
-            image: document.getElementById("plant-image").value.trim() || plant.image
-        };
-
-        afficherMessage("Modification Success !!", true);
-
-        modal.classList.add("hidden");
-
-        displayPlants(plants);
-    })
+    modal.classList.add("flex");
 }
