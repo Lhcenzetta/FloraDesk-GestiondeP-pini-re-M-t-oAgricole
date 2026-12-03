@@ -1,48 +1,79 @@
 import { displayPlants } from "./DisplayCardsDom.js";
-import { plants } from "../script.js";
+import { plants, refresh } from "./refreshstockage.js";
 const modal = document.querySelector("#modal")
 const forme = document.querySelector("#plant-form")
 const btnadd = document.querySelector("#modal-submit")
 let editingPlantId = null
-function afficherMessage(texte, success) {
-    const notification = document.querySelector("#notification");
-    const message = document.querySelector("#message");
 
-    message.textContent = texte;
+function afficherErreur(input, message) {
+    const errorElement = document.querySelector(`#${input.id}-error`);
 
-    if (success) {
-        notification.classList.remove("bg-red-100", "border-red-500");
-        notification.classList.add("bg-green-100", "border-green-500");
+    errorElement.textContent = message;
+    errorElement.classList.remove("hidden");
 
-        message.classList.remove("text-red-700");
-        message.classList.add("text-green-700");
-    }
-    else {
-        notification.classList.remove("bg-green-100", "border-green-500");
-        notification.classList.add("bg-red-100", "border-red-500");
-
-        message.classList.remove("text-green-700");
-        message.classList.add("text-red-700");
-    }
-    notification.classList.remove("hidden");
-    setTimeout(() => {
-        notification.classList.add("hidden");
-    }, 2000);
+    input.classList.remove("border-gray-300", "border-green-500");
+    input.classList.add("border-red-500");
 }
+function afficherSucces(input) {
+    const errorElement = document.querySelector(`#${input.id}-error`);
 
-function valide_input(name, scientificName) {
+    errorElement.textContent = "";
+    errorElement.classList.add("hidden");
+
+    input.classList.remove("border-red-500", "border-gray-300");
+    input.classList.add("border-green-500");
+}
+function valide_input(name, scientificName, quantite, prixUnitaire, urlimage) {
+
     let valid = true;
 
-    if (name === "" || scientificName === "") {
-        afficherMessage("Les noms sont obligatoire !", false);
+    const nameRegex = /^[a-zA-ZÀ-ÿ' -]{2,30}$/;
+    const quantityRegex = /^[1-9]\d*$/;
+    const priceRegex = /^\d+(\.\d{1,2})?$/;
+    const imageRegex = /^https?:\/\/.+/i;
+
+    const inputs = {
+        name: document.querySelector("#name"),
+        scientificName: document.querySelector("#scientificName"),
+        quantite: document.querySelector("#Que"),
+        prixUnitaire: document.querySelector("#price"),
+        urlimage: document.querySelector("#urlimage")
+    };
+
+    if (name.trim() === "") {
+        afficherErreur(inputs.name, "Le nom est obligatoire");
+        valid = false;
+    } else if (!nameRegex.test(name.trim())) {
+        afficherErreur(inputs.name, "Le nom doit contenir entre 2 et 30 caractères");
+        valid = false;
+    } else afficherSucces(inputs.name);
+    
+    if (scientificName.trim() === "") {
+        afficherErreur(inputs.scientificName, "Le nom scientifique est obligatoire");
+        valid = false;
+    } else if (!nameRegex.test(scientificName.trim())) {
+        afficherErreur(inputs.scientificName, "Format du nom scientifique invalide");
+        valid = false;
+    } else afficherSucces(inputs.scientificName);
+    if (!quantityRegex.test(quantite)) {
+        afficherErreur(inputs.quantite, "La quantité doit être un entier positif");
+        valid = false;
+    } else afficherSucces(inputs.quantite);
+    
+    if (!priceRegex.test(prixUnitaire) || prixUnitaire <= 0) {
+        afficherErreur(inputs.prixUnitaire, "Entrez un prix valide supérieur à 0");
         valid = false;
     }
-    else if (!/^[a-zA-ZÀ-ÿ' -]{2,30}$/.test(name) && !/^[a-zA-ZÀ-ÿ' -]{2,30}$/.test(scientificName)) {
-        afficherMessage("Les nom doivent etre vrai nom!", false);
+    else  afficherSucces(inputs.prixUnitaire);
+    if (urlimage.trim() !== "" && !imageRegex.test(urlimage.trim())){
+        afficherErreur(inputs.urlimage, "URL image invalide");
         valid = false;
     }
+    else afficherSucces(inputs.urlimage);
     return valid;
 }
+
+
 function generatePlantId() {
     const lastPlant = plants[plants.length - 1];
     const lastNumber = lastPlant ? Number(lastPlant.id.split("-")[1]) : 0;
@@ -69,8 +100,10 @@ export function AddPlants(event) {
 
     const name = document.getElementById("name").value.trim();
     const scientificName = document.getElementById("scientificName").value.trim();
-
-    if (!valide_input(name, scientificName)) return;
+    const quantite = Number(document.getElementById("Que").value)
+    const price = Number(document.getElementById("price").value)
+    const image = document.getElementById("urlimage").value.trim()
+    if (!valide_input(name, scientificName , quantite, price ,image)) return;
 
     const index = plants.findIndex(p => p.id === editingPlantId);
 
@@ -81,21 +114,22 @@ export function AddPlants(event) {
         category: document.getElementById("category").value,
         exposition: document.getElementById("exposure").value,
         watering: document.getElementById("watering").value,
-        quantity: Number(document.getElementById("Que").value),
-        price: Number(document.getElementById("price").value),
-        image: document.getElementById("plant-image").value.trim()
+        quantity: quantite,
+        price: price,
+        image: image
     };
     btnadd.textContent = "Ajouter"
     if (editingPlantId !== null && index !== -1) {
         plantData.image = plantData.image || plants[index].image;
         plants[index] = plantData;
-
-        afficherMessage("Modification Success !!", true);
-    } else {
+        refresh(plants)
+        
+    }
+    else {
         plantData.image = plantData.image || "https://imgs.search.brave.com/P_QLzMS9UyjY7QdobTy4m9oGXg2B54tal3nywr9yRl4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9hbGxh/Ym91dHBsYW50aWVz/LmNvbS9jZG4vc2hv/cC9maWxlcy9nb2xk/ZW4tcG90aG9zLWRl/ZXAtZ3JlZW4tYWxs/LWFib3V0LXBsYW50/aWVzLnBuZz92PTE3/NzE4OTk1Nzkmd2lk/dGg9MTUwMA";
         plants.push(plantData);
-
-        afficherMessage("Plante ajoutée avec succès !!", true);
+        refresh(plants)
+    
     }
 
     editingPlantId = null;
@@ -113,8 +147,9 @@ export function deletePlant(id, plants) {
     document.getElementById("confirm-delete").addEventListener("click", () => {
         plants.splice(index, 1);
         displayPlants(plants);
+        refresh(plants)
         closeDeleteModal()
-        afficherMessage("The plants has deleted" , true)
+
     })
 }
 
@@ -135,7 +170,7 @@ export function editPlant(id, plants) {
     document.getElementById("watering").value = plant.watering;
     document.getElementById("Que").value = plant.quantity;
     document.getElementById("price").value = plant.price;
-    document.getElementById("plant-image").value = plant.image || "";
+    document.getElementById("urlimage").value = plant.image || "";
 
     document.getElementById("modal-title").textContent = "Modifier une plante";
     btnadd.textContent = "Modifier"
