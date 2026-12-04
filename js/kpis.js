@@ -1,4 +1,4 @@
-import { plants } from "../script.js"
+import { plants } from "./refreshstockage.js"
 
 const Reference = document.querySelector("#Reference")
 const quantity = document.querySelector("#quantity")
