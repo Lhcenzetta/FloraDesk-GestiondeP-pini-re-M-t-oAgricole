@@ -3,7 +3,6 @@
 Application web de gestion d'inventaire pour pépinière / jardinerie, avec météo en temps réel et conseils d'entretien des plantes.
 
 lien de repo:  https://github.com/Lhcenzetta/FloraDesk-GestiondeP-pini-re-M-t-oAgricole/
-lien de presentation  :
 
 
 
