@@ -5,7 +5,8 @@ import { AddPlants } from "./js/PlantsServices.js";
 import { plants } from "./js/refreshstockage.js"
 import { FilterSearchTri } from "./js/FiltrerSearchTri.js";
 import { loadmetio } from "./js/Meteoapi.js";
-
+import { generateWeatherAdvice } from "./js/Adviceweather.js";
+const btnsearch = document.querySelector(".btnsearch")
 const btnadd = document.querySelector("#btnadd")
 const modal = document.querySelector("#modal")
 const close_btn = document.querySelector("#close-btn")
@@ -14,12 +15,33 @@ const forme = document.querySelector("#plant-form")
 const searchInput = document.getElementById("searchplants");
 const categorySelect = document.getElementById("plant");
 const sortSelect = document.getElementById("sort");
+const searchville = document.querySelector("#searchville")
+const error = document.querySelector("#error")
+const errorContainer = document.querySelector("#handle-error")
+const loading = document.querySelector("#Loding")
+const city_name = document.querySelector("#city-name")
+const temperature = document.querySelector("#temperature")
+const condition = document.querySelector("#condition")
+const wind = document.querySelector("#wind")
+const precipitation = document.querySelector("#precipitation")
+const city = document.querySelector("#city")
+const advice = document.querySelector("#weather-advice")
 
 async function GetDataJson() {
     const response = await fetch("plants.json")
 
     const response1 = await response.json()
     refresh(response1.plants)
+}
+
+function validnameville(ville) {
+    const villeRegex = /^[a-zA-ZÀ-ÿ\s'-]{2,50}$/;
+    if (!villeRegex.test(ville)) {
+        error.textContent = "Invalide ville !!"
+        error.classList.remove("hidden")
+        return false
+    }
+    return true
 }
 
 GetDataJson()
@@ -50,16 +72,6 @@ sortSelect.addEventListener("change", updatePlants);
 displayPlants(plants)
 kps()
 
-const errorContainer = document.querySelector("#handle-error")
-const loading = document.querySelector("#Loding")
-const city_name = document.querySelector("#city-name")
-const temperature = document.querySelector("#temperature")
-const condition = document.querySelector("#condition")
-const wind = document.querySelector("#wind")
-const precipitation = document.querySelector("#precipitation")
-const city = document.querySelector("#city")
-const advice = document.querySelector("#weather-advice")
-import { generateWeatherAdvice } from "./js/Adviceweather.js";
 
 export function displayweatherDom(ville, data) {
     city_name.textContent = `📍 ${ville}`
@@ -70,8 +82,7 @@ export function displayweatherDom(ville, data) {
     advice.textContent = generateWeatherAdvice(data)
 }
 
-async function updateWeather() {
-    const ville = city.value
+async function updateWeather(ville) {
     errorContainer.classList.add("hidden")
     let data = charger(ville)
 
@@ -97,4 +108,14 @@ async function updateWeather() {
 }
 
 updateWeather()
-city.addEventListener("change", updateWeather)
+city.addEventListener("change", (e) => {
+    updateWeather(city.value)
+})
+
+btnsearch.addEventListener("click", () => {
+    error.classList.add("hidden")
+    if (validnameville(searchville.value)) {
+        updateWeather(searchville.value)
+        city.value = ""
+    }
+})

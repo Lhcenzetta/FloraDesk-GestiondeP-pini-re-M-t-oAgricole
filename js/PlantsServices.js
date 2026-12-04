@@ -28,7 +28,7 @@ function valide_input(name, scientificName, quantite, prixUnitaire, urlimage) {
     let valid = true;
 
     const nameRegex = /^[a-zA-ZÀ-ÿ' -]{2,30}$/;
-    const quantityRegex = /^[1-9]\d*$/;
+    const quantityRegex = /^[0-9]\d*$/;
     const priceRegex = /^\d+(\.\d{1,2})?$/;
     const imageRegex = /^https?:\/\/.+/i;
 
@@ -60,7 +60,7 @@ function valide_input(name, scientificName, quantite, prixUnitaire, urlimage) {
         valid = false;
     } else afficherSucces(inputs.quantite);
     
-    if (!priceRegex.test(prixUnitaire) || prixUnitaire <= 0) {
+    if (!priceRegex.test(prixUnitaire) || prixUnitaire < 0) {
         afficherErreur(inputs.prixUnitaire, "Entrez un prix valide supérieur à 0");
         valid = false;
     }
