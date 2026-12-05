@@ -6,7 +6,7 @@ export function displayPlants(plants) {
 
     plants.forEach((plant) => {
         const card = document.createElement("div");
-        card.className = "bg-white rounded-xl shadow-md overflow-hidden border border-gray-200 mt-3 hover:shadow-lg transition";
+        card.className = "cards bg-white rounded-xl shadow-md overflow-hidden border border-gray-200 mt-3 hover:shadow-lg transition";
 
         const img = document.createElement("img");
         img.src = plant.image;
@@ -25,7 +25,7 @@ export function displayPlants(plants) {
 
         const category = document.createElement("span");
         category.textContent = plant.category;
-        category.className = "bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full";
+        category.className = "category bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full";
 
         const scientificName = document.createElement("p");
         scientificName.textContent = plant.scientificName;

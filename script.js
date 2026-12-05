@@ -1,5 +1,5 @@
 import { charger, Injectstorage, refresh } from "./js/refreshstockage.js";
-import { kps } from "./js/KPIs.js";
+import { kps } from "./js/kpis.js";
 import { displayPlants } from "./js/DisplayCardsDom.js";
 import { AddPlants } from "./js/PlantsServices.js";
 import { plants } from "./js/refreshstockage.js"
