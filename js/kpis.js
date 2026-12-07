@@ -23,7 +23,6 @@ function chiffreAffaire(plants) {
 }
 
 export function kps() {
-    console.log(calcul(plants))
     quantity.textContent = calcul(plants)
     chiffre.textContent = chiffreAffaire(plants) + " DH"
     Reference.textContent = referce(plants) 

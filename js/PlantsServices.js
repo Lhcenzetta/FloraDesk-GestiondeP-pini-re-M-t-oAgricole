@@ -1,8 +1,12 @@
 import { displayPlants } from "./DisplayCardsDom.js";
+import { kps } from "./kpis.js";
 import { plants, refresh } from "./refreshstockage.js";
 const modal = document.querySelector("#modal")
 const forme = document.querySelector("#plant-form")
 const btnadd = document.querySelector("#modal-submit")
+const deleteModal = document.getElementById("delete-modal");
+document.getElementById("cancel-delete").addEventListener("click", closeDeleteModal);
+
 let editingPlantId = null
 
 function afficherErreur(input, message) {
@@ -29,7 +33,7 @@ function valide_input(name, scientificName, quantite, prixUnitaire, urlimage) {
 
     const nameRegex = /^[a-zA-ZÀ-ÿ' -]{2,30}$/;
     const quantityRegex = /^[0-9]\d*$/;
-    const priceRegex = /^\d+(\.\d{1,2})?$/;
+    const priceRegex = /^\d+$/;
     const imageRegex = /^https?:\/\/.+/i;
 
     const inputs = {
@@ -55,13 +59,12 @@ function valide_input(name, scientificName, quantite, prixUnitaire, urlimage) {
         afficherErreur(inputs.scientificName, "Format du nom scientifique invalide");
         valid = false;
     } else afficherSucces(inputs.scientificName);
-    if (!quantityRegex.test(quantite)) {
-        afficherErreur(inputs.quantite, "La quantité doit être un entier positif");
+    if (!quantityRegex.test(quantite) || quantite === "") {
+        afficherErreur(inputs.quantite, "La quantité doit être un entier positif OU champ empty");
         valid = false;
     } else afficherSucces(inputs.quantite);
-    
-    if (!priceRegex.test(prixUnitaire) || prixUnitaire < 0) {
-        afficherErreur(inputs.prixUnitaire, "Entrez un prix valide supérieur à 0");
+    if (!priceRegex.test(prixUnitaire) || quantite === "") {
+        afficherErreur(inputs.prixUnitaire, "Entrez un prix valide supérieur à OU champ empty");
         valid = false;
     }
     else  afficherSucces(inputs.prixUnitaire);
@@ -72,38 +75,30 @@ function valide_input(name, scientificName, quantite, prixUnitaire, urlimage) {
     else afficherSucces(inputs.urlimage);
     return valid;
 }
-
-
 function generatePlantId() {
     const lastPlant = plants[plants.length - 1];
     const lastNumber = lastPlant ? Number(lastPlant.id.split("-")[1]) : 0;
     const nextNumber = lastNumber + 1;
     return `plt-${String(nextNumber).padStart(3, "0")}`;
 }
-
-const deleteModal = document.getElementById("delete-modal");
-
 function openDeleteModal() {
     deleteModal.classList.remove("hidden");
     deleteModal.classList.add("flex");
 }
-
 function closeDeleteModal() {
     deleteModal.classList.add("hidden");
     deleteModal.classList.remove("flex");
 }
-
-document.getElementById("cancel-delete").addEventListener("click", closeDeleteModal);
-
 export function AddPlants(event) {
     event.preventDefault();
 
     const name = document.getElementById("name").value.trim();
     const scientificName = document.getElementById("scientificName").value.trim();
-    const quantite = Number(document.getElementById("Que").value)
-    const price = Number(document.getElementById("price").value)
+    const quantite = document.getElementById("Que").value
+    const price = document.getElementById("price").value
     const image = document.getElementById("urlimage").value.trim()
-    if (!valide_input(name, scientificName , quantite, price ,image)) return;
+
+    if (!valide_input(name, scientificName, quantite, price, image)) return;
 
     const index = plants.findIndex(p => p.id === editingPlantId);
 
@@ -138,8 +133,6 @@ export function AddPlants(event) {
     modal.classList.remove("flex");
     displayPlants(plants);
 }
-
-
 export function deletePlant(id, plants) {
     const index = plants.findIndex((plant) => plant.id === id);
     if (index === -1) return;
@@ -149,20 +142,14 @@ export function deletePlant(id, plants) {
         displayPlants(plants);
         refresh(plants)
         closeDeleteModal()
-
     })
 }
-
 export function editPlant(id, plants) {
 
     const plant = plants.find(p => p.id === id);
 
     if (!plant) return;
-
-  
     editingPlantId = id;
-
-
     document.getElementById("name").value = plant.name;
     document.getElementById("scientificName").value = plant.scientificName;
     document.getElementById("category").value = plant.category;

@@ -46,9 +46,7 @@ function validnameville(ville) {
 
 GetDataJson()
 
-btnadd.addEventListener("click", () => {
-    modal.classList.remove("hidden")
-})
+btnadd.addEventListener("click", () => {modal.classList.remove("hidden")})
 forme.addEventListener("submit", AddPlants);
 close_btn.addEventListener("click", () => { modal.classList.add("hidden") })
 modal_cancel.addEventListener("click", () => { modal.classList.add("hidden") })
@@ -74,7 +72,7 @@ kps()
 
 
 export function displayweatherDom(ville, data) {
-    city_name.textContent = `📍 ${ville}`
+    city_name.textContent = `${ville}`
     temperature.textContent = `${data.temperature}°C`
     condition.textContent = "Conditions météo actuelles"
     wind.textContent = `${data.wind} km/h`
@@ -100,7 +98,6 @@ async function updateWeather(ville) {
             rainProbability: response.daily.precipitation_probability_max[0],
             timestamp: Date.now()
         }
-        console.log(data)
         Injectstorage(ville, data)
     }
     if (!data) return
